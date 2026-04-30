@@ -1,0 +1,13 @@
+#!/bin/bash
+COMMAND=$1
+shift
+DB_DIR=".notes/db"
+mkdir -p "$DB_DIR"
+
+if [ "$COMMAND" = "add" ]; then
+    CONTENT="$*"
+    # Generiert den SHA-256 Hash aus dem Inhalt
+    HASH=$(echo -n "$CONTENT" | sha256sum | awk '{print $1}')
+    echo "$CONTENT" > "$DB_DIR/$HASH"
+    echo "Notiz gespeichert mit Hash: $HASH"
+fi
