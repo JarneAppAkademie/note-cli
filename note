@@ -16,4 +16,13 @@ elif [ "$COMMAND" = "list" ]; then
             echo "- $(basename "$FILE")"
         fi
     done
+elif [ "$COMMAND" = "delete" ]; then
+    HASH=$1
+    if [ -f "$DB_DIR/$HASH" ]; then
+        rm "$DB_DIR/$HASH"
+        echo "Notiz $HASH gelöscht."
+    else
+        echo "Fehler: Notiz nicht gefunden."
+    fi
 fi
+
