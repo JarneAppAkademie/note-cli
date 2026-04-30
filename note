@@ -17,4 +17,11 @@ elif [ "$COMMAND" = "delete" ]; then
     else
         echo "Fehler: Notiz nicht gefunden."
     fi
+elif [ "$COMMAND" = "list" ]; then
+    echo "Gespeicherte Notizen:"
+    for FILE in "$DB_DIR"/*; do
+        if [ -f "$FILE" ] && [ "$(basename "$FILE")" != ".gitkeep" ]; then
+            echo "- $(basename "$FILE")"
+        fi
+    done
 fi
