@@ -25,3 +25,4 @@ elif [ "$COMMAND" = "list" ]; then
         fi
     done
 fi
+
