@@ -9,13 +9,6 @@ if [ "$COMMAND" = "add" ]; then
     HASH=$(echo -n "$CONTENT" | sha256sum | awk '{print $1}')
     echo "$CONTENT" > "$DB_DIR/$HASH"
     echo "Notiz gespeichert mit Hash: $HASH"
-elif [ "$COMMAND" = "list" ]; then
-    echo "Gespeicherte Notizen:"
-    for FILE in "$DB_DIR"/*; do
-        if [ -f "$FILE" ] && [ "$(basename "$FILE")" != ".gitkeep" ]; then
-            echo "- $(basename "$FILE")"
-        fi
-    done
 elif [ "$COMMAND" = "delete" ]; then
     HASH=$1
     if [ -f "$DB_DIR/$HASH" ]; then
@@ -24,5 +17,12 @@ elif [ "$COMMAND" = "delete" ]; then
     else
         echo "Fehler: Notiz nicht gefunden."
     fi
+elif [ "$COMMAND" = "list" ]; then
+    echo "Gespeicherte Notizen:"
+    for FILE in "$DB_DIR"/*; do
+        if [ -f "$FILE" ] && [ "$(basename "$FILE")" != ".gitkeep" ]; then
+            echo "- $(basename "$FILE")"
+        fi
+    done
 fi
 
